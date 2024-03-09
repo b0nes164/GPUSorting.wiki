@@ -1,5 +1,14 @@
+## Overview
+
+A fully fledged package for Unity, released through Unity's package manager system.
+
 ## Supported Features
-GPUSorting currently supports:
+GPUSortingUnity includes:
+* DeviceRadixSort: a general purpose 8-bit LSD radix sort using "reduce-then-scan" to perform the inter-threadblock prefix sum of digit counts. Although slower than OneSweep, use this whenever portability is a concern.
+
+* OneSweep: a general purpose 8-bit LSD radix sort using "chained-scan-with-decoupled-lookback" to perfom the the inter-threadblock prefix sum of digit counts. Use this if targetting desktop setups with somewhat recent hardware.
+
+GPUSortingUnity currently supports:
 * keys only sorting
 * key-value pair supporting
 * ascending order sorting
@@ -8,7 +17,7 @@ GPUSorting currently supports:
 * dispatching through a Unity [`CommandBuffer`](https://docs.unity3d.com/ScriptReference/Rendering.CommandBuffer.html)
 * a maximum sorting size of $2^{31}$
 
-GPUSorting currently supports the following data types for keys and values:
+GPUSortingUnity currently supports the following data types for keys and values:
 * `uint32_t`
 * `int32_t`
 * `float`
@@ -42,7 +51,7 @@ To verify that GPUSorting is running correctly:
 ## Example Use
 
 ### Calling the constructor: Variable vs. Static Allocation
-GPUSorting has two GPU memory allocation modes for the sorting algorithms: static and variable. This is determined by the constructor you use. Under variable allocation mode, GPUSorting will reallocate the buffers whenever the input size changes. To use variable mode, call the constructor without passing additional arguments besides the matching compute shader:
+GPUSorting has two GPU memory allocation modes for the sorting algorithms: static and variable. This is determined by which constructor you use. Under variable allocation mode, GPUSorting will reallocate the buffers whenever the input size changes. To use variable mode, call the constructor without passing additional arguments besides the matching compute shader:
 
 ```c#
 using UnityEngine;
@@ -61,7 +70,7 @@ public class Tester : MonoBehaviour
 }
 ```
 
-In static allocation mode, GPUSorting will allocate GPU resources once in the constructor, whose size will remain fixed for the lifetime of the object. To use static mode, pass in the desired allocation size (in elements, not bytes) and temporary resources required for the sort in the constructor like so:
+In static allocation mode, GPUSorting will allocate GPU resources once in the constructor, whose size will remain fixed for the lifetime of the object. To use static mode, pass in the desired allocation size (in elements, not bytes) and references to the temporary resources required for the sort like so:
 
 ```c#
 using UnityEngine;
@@ -94,7 +103,7 @@ Whenever possible, use static allocation to avoid wasteful reallocations of GPU 
 
 ### Executing a Sort
 
-To execute a sort, you will need to pass the appropriate arguments to the sorting method. Which overload of the sorting method you call will depend on what sorting mode you constructed the sorting object with. To execute a sort in variable mode, pass references to the buffer resources like so:
+To execute a sort, you will need to pass the appropriate arguments to the sorting method. Which overload of the sorting method you call will depend on what sorting mode you constructed the sorting object with. To execute a sort in variable mode, pass references to the temporary resources like so:
 
 ```c#
 void DoSortVariable()
@@ -152,7 +161,7 @@ void DoSortStaticPairs()
         shouldAscend);
 }
 ```
-Attempting to call an overload of the sorting method that does match the allocation mode of the sorting object will return an error. (I.e. Calling the static overload with a variable initialized object.) Additionally, in static allocation mode, a sorting object can only sort keys-only or key-value pairs, depending on how it was constructed. Additional examples on calling the sort functions can be found in `Tests.cs`.
+Attempting to call an overload of the sorting method that does match the allocation mode of the sorting object will return an error. (I.e. Calling the static overload with a variable mode initialized object.) Additionally, in static allocation mode, a sorting object can only sort keys-only or key-value pairs, depending on how it was constructed. Additional examples on calling the sort functions can be found in `Tests.cs`.
 
 ## Portability Concerns
 GPUSorting should theoretically be portable to all devices down to SM cability 6.0, and all wave sizes [4, 128], however it has only been tested on a minimum of SM capability 6.2, and wave sizes 4, 16, 32, and 64. Also all testing was done in the D3D12 standalone environment, and there are no guarantees that the Unity transpiler will play nicely, you have been warned!
