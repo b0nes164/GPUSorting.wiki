@@ -15,7 +15,8 @@ GPUSortingUnity currently supports:
 * descending order sorting
 * direct dispatching
 * dispatching through a Unity [`CommandBuffer`](https://docs.unity3d.com/ScriptReference/Rendering.CommandBuffer.html)
-* a maximum sorting size of $2^{31}$
+* a maximum sorting size of $2^{31} - 128$ for DeviceRadixSort
+* a maxmimum sorting size of $2^{30} - 128$ for OneSweep
 
 GPUSortingUnity currently supports the following data types for keys and values:
 * `uint32_t`
