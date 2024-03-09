@@ -24,8 +24,6 @@ GPUSortingUnity currently supports the following data types for keys and values:
 * `float`
 
 ## Getting Started Unity
-To get started with GPUSorting:
-
 1. Download and install [git](https://git-scm.com/) if it is not already installed.
 
 2. Inside your Unity project go to Windows > Package Manager
@@ -41,8 +39,6 @@ To get started with GPUSorting:
 7. Restart the editor when prompted.
 
 ## Running the Tests
-To verify that GPUSorting is running correctly:
-
 1. Add `Tests.cs` from `GPUSorting/Runtime` to an empty game object, preferably in an empty scene.
 
 2. Attach the matching shaders from `GPUSorting/Shaders` to the serialized fields in `Tests.cs`
