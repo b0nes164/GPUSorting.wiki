@@ -1,5 +1,7 @@
 ## Overview
 
+Notice: this page is outdated, and needs to be updated. 4/28/2024
+
 A fully fledged package for Unity, released through Unity's package manager system.
 
 ## Supported Features
